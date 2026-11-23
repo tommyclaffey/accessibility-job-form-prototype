@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northwind Accessible Application</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: single readable form column, grayscale lo-fi look carried over from the Figma wireframe */
+:root{
+  --bg:#ffffff; --surface:#f2f3f5; --ink:#1c1e22; --muted:#5a5f68; --line:#9aa0a8; --focus:#1c1e22; --inverse:#ffffff;
+  --font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181b; --surface:#23262b; --ink:#eef0f3; --muted:#aab0b8; --line:#6b717a; --focus:#ffffff; --inverse:#16181b; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b; --surface:#23262b; --ink:#eef0f3; --muted:#aab0b8; --line:#6b717a; --focus:#ffffff; --inverse:#16181b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--ink);border:3px solid var(--focus);padding:8px 14px;border-radius:4px;font-weight:600;z-index:20;text-decoration:none}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+.demo{background:var(--surface);border-bottom:1px dashed var(--line)}
+.demo .wrap{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px}
+.demo strong{letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.demo p{margin:0;color:var(--muted);flex-basis:100%}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;border:1px solid var(--line);padding:8px 12px;border-radius:4px}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+main .wrap{padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li+li::before{content:">";margin-right:6px}
+h1{font-size:clamp(26px,4vw,32px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:22px;margin:0 0 4px}
+.steps p{margin:0 0 10px;font-weight:600}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.steps li{border:1px solid var(--line);padding:6px 12px;border-radius:4px;font-size:14px}
+.steps li[aria-current]{border:2px solid var(--ink);background:var(--surface);font-weight:600}
+.box{border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.warn{border:2px solid var(--ink);background:var(--surface);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.warn p{margin:0;flex:1 1 320px;min-width:0}
+.errsum{border:3px solid var(--ink)}
+.errsum h2{font-size:19px}
+.errsum ul{margin:8px 0 0;padding-left:20px}
+section.form-sec{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px;max-width:480px}
+.row{display:flex;flex-wrap:wrap;gap:18px}.row .field{flex:1 1 220px}
+label,legend{font-weight:600}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.err{font-weight:600;margin:0}
+.err::before{content:"[!] "}
+input[type=text],input[type=email],input[type=tel],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%}
+[aria-invalid=true]{border:3px solid var(--ink)!important}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0;max-width:560px;display:flex;flex-direction:column;gap:8px}
+fieldset[aria-invalid=true]{border-width:3px;border-color:var(--ink)}
+legend{padding:0 6px}
+.opt{display:flex;gap:10px;align-items:center}
+.opt input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+input[type=file]{font:inherit;max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:8px 14px;margin-right:12px;cursor:pointer}
+.status{font-weight:600;min-height:1.5em;margin:0}
+.btn{font:inherit;font-weight:600;border-radius:4px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--inverse)}
+.btn.small{padding:6px 12px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+footer{background:var(--surface);border-top:1px solid var(--line)}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.done{border:2px solid var(--ink);border-radius:6px;padding:24px}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<aside class="demo" aria-label="Demo controls">
+  <div class="wrap">
+    <strong>Demo controls</strong>
+    <button class="btn small" type="button" id="demo-timeout">Show timeout warning now</button>
+    <button class="btn small" type="button" id="demo-resume">Attach sample resume</button>
+    <button class="btn small" type="button" id="demo-reset">Reset form</button>
+    <p>Built for Kyle Petrovski (UXP 260 final project). To hear it as Kyle would, turn on VoiceOver with Command + F5, press Tab to move through the page, and press Control + Option + U to open the rotor for headings and landmarks.</p>
+  </div>
+</aside>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">Northwind Financial Careers</div>
+    <nav aria-label="Main">
+      <ul><li><a href="#main">Jobs</a></li><li><a href="#main">Benefits</a></li><li><a href="#main">About Us</a></li><li><a href="#main">Help</a></li><li><a href="#main">Sign In</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap" id="app">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li>Careers</li><li>Technical Writer, Help Content</li><li aria-current="page">Apply</li></ol></nav>
+    <h1 id="title">Apply: Technical Writer, Help Content</h1>
+
+    <div class="steps">
+      <p id="step-label">Step 2 of 3: Your information</p>
+      <ol aria-labelledby="step-label">
+        <li>1. Upload resume (complete)</li>
+        <li aria-current="step">2. Your information (current step)</li>
+        <li>3. Review and submit</li>
+      </ol>
+    </div>
+
+    <div id="timeout" class="box warn" role="alert" hidden>
+      <p><span id="timeout-text">Your session will time out in less than 2 minutes. Your answers are saved automatically.</span> <span id="countdown" aria-hidden="true"></span></p>
+      <button class="btn" type="button" id="extend">Extend session</button>
+    </div>
+    <p id="live" class="sr" role="status" aria-live="polite"></p>
+
+    <div id="errsum" class="box errsum" tabindex="-1" hidden aria-labelledby="errsum-title">
+      <h2 id="errsum-title"></h2>
+      <ul id="errsum-list"></ul>
+    </div>
+
+    <form id="form" novalidate>
+      <div style="display:flex;flex-direction:column;gap:36px">
+      <section class="form-sec" aria-labelledby="h-contact">
+        <h2 id="h-contact">Contact information</h2>
+        <div class="row">
+          <div class="field"><label for="first">First name (required)</label><p class="err" id="first-err" hidden></p><input type="text" id="first" name="first" autocomplete="given-name" aria-describedby="first-err" value="Kyle"></div>
+          <div class="field"><label for="last">Last name (required)</label><p class="err" id="last-err" hidden></p><input type="text" id="last" name="last" autocomplete="family-name" aria-describedby="last-err" value="Petrovski"></div>
+        </div>
+        <div class="field"><label for="email">Email address (required)</label><p class="err" id="email-err" hidden></p><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-err" value="kyle.petrovski@"></div>
+        <div class="field"><label for="phone">Phone number (optional)</label><p class="hint" id="phone-hint">Include area code, for example 312-555-0123</p><p class="err" id="phone-err" hidden></p><input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint phone-err"></div>
+      </section>
+
+      <section class="form-sec" aria-labelledby="h-docs">
+        <h2 id="h-docs">Resume and cover letter</h2>
+        <div class="field"><label for="resume">Resume (required)</label><p class="hint" id="resume-hint">PDF or Word, up to 5 MB</p><p class="err" id="resume-err" hidden></p><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" aria-describedby="resume-hint resume-err"><p class="status" id="resume-status" role="status"></p></div>
+        <div class="field"><label for="cover">Cover letter (optional)</label><input type="file" id="cover" name="cover" accept=".pdf,.doc,.docx"><p class="status" id="cover-status" role="status"></p></div>
+      </section>
+
+      <section class="form-sec" aria-labelledby="h-more">
+        <h2 id="h-more">Additional questions</h2>
+        <div class="field"><label for="source">How did you hear about this job? (optional)</label>
+          <select id="source" name="source"><option value="">Select an option</option><option>LinkedIn</option><option>Company website</option><option>Referral</option><option>ASU career services</option><option>Other</option></select></div>
+      </section>
+
+      <section class="form-sec" aria-labelledby="h-self">
+        <h2 id="h-self">Voluntary self-identification</h2>
+        <p class="hint">These questions are optional and do not affect your application.</p>
+        <fieldset><legend>Disability status</legend>
+          <label class="opt"><input type="radio" name="disability" id="dis-yes" value="yes">Yes, I have a disability</label>
+          <label class="opt"><input type="radio" name="disability" id="dis-no" value="no">No, I do not have a disability</label>
+          <label class="opt"><input type="radio" name="disability" id="dis-skip" value="skip">I prefer not to answer</label>
+        </fieldset>
+        <fieldset id="auth-set" aria-describedby="auth-err"><legend id="auth-legend">Are you legally authorized to work in the United States? (required)</legend>
+          <p class="err" id="auth-err" hidden></p>
+          <label class="opt"><input type="radio" name="auth" id="auth-yes" value="yes">Yes</label>
+          <label class="opt"><input type="radio" name="auth" id="auth-no" value="no">No</label>
+        </fieldset>
+      </section>
+
+      <section class="form-sec" aria-labelledby="h-verify">
+        <h2 id="h-verify">Verify you are human</h2>
+        <fieldset id="verify-set" aria-describedby="verify-hint verify-err"><legend>Choose how to verify (required)</legend>
+          <p class="hint" id="verify-hint">There is no image puzzle. We will send you a code or play an audio challenge.</p>
+          <p class="err" id="verify-err" hidden></p>
+          <label class="opt"><input type="radio" name="verify" id="ver-email" value="email">Email me a code</label>
+          <label class="opt"><input type="radio" name="verify" id="ver-text" value="text">Text me a code</label>
+          <label class="opt"><input type="radio" name="verify" id="ver-audio" value="audio">Audio challenge</label>
+        </fieldset>
+      </section>
+
+      <div class="actions">
+        <button class="btn" type="button" id="save">Save and finish later</button>
+        <button class="btn primary" type="submit">Submit application</button>
+      </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#main">Accessibility statement</a>
+    <span>Request an accommodation: accessibility@northwind.example</span>
+    <a href="#main">Contact us</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const form=$("form"), live=$("live");
+const say=msg=>{live.textContent="";setTimeout(()=>{live.textContent=msg},60)};
+const KEY="northwind-apply-draft";
+const textIds=["first","last","email","phone","source"];
+let sampleResume=false;
+
+// Autosave (per-browser convenience only)
+function save(){try{const d={};textIds.forEach(i=>d[i]=$(i).value);["disability","auth","verify"].forEach(n=>{const c=form.querySelector(`input[name=${n}]:checked`);d[n]=c?c.value:""});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;textIds.forEach(i=>{if(d[i]!=null)$(i).value=d[i]});["disability","auth","verify"].forEach(n=>{if(d[n]){const r=form.querySelector(`input[name=${n}][value=${d[n]}]`);if(r)r.checked=true}})}catch(e){}}
+load();
+form.addEventListener("input",save);form.addEventListener("change",save);
+
+// Upload status messages
+function fileStatus(input,statusEl,label){input.addEventListener("change",()=>{const f=input.files&&input.files[0];if(input.id==="resume")sampleResume=false;statusEl.textContent=f?`[✓] ${f.name} uploaded.`:"";if(f)clearErr(input.id)})}
+fileStatus($("resume"),$("resume-status"));fileStatus($("cover"),$("cover-status"));
+
+// Validation
+function setErr(id,msg){const el=$(id+"-err");el.textContent=msg;el.hidden=false;const target=id==="auth"?$("auth-set"):id==="verify"?$("verify-set"):$(id);target.setAttribute("aria-invalid","true")}
+function clearErr(id){const el=$(id+"-err");if(!el)return;el.hidden=true;el.textContent="";const target=id==="auth"?$("auth-set"):id==="verify"?$("verify-set"):$(id);target.removeAttribute("aria-invalid")}
+function validate(){
+  const errs=[];
+  ["first","last","email","phone","resume","auth","verify"].forEach(clearErr);
+  if(!$("first").value.trim())errs.push(["first","Enter your first name","First name"]);
+  if(!$("last").value.trim())errs.push(["last","Enter your last name","Last name"]);
+  const em=$("email").value.trim();
+  if(!em)errs.push(["email","Enter your email address","Email address"]);
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))errs.push(["email","Enter an email address like name@example.com","Email address"]);
+  const ph=$("phone").value.trim();
+  if(ph&&ph.replace(/\D/g,"").length<10)errs.push(["phone","Enter a phone number with area code, like 312-555-0123","Phone number"]);
+  if(!sampleResume&&!($("resume").files&&$("resume").files.length))errs.push(["resume","Upload your resume as a PDF or Word file","Resume"]);
+  if(!form.querySelector("input[name=auth]:checked"))errs.push(["auth","Select Yes or No","Work authorization"]);
+  if(!form.querySelector("input[name=verify]:checked"))errs.push(["verify","Choose how you want to verify","Verification"]);
+  return errs;
+}
+function focusTarget(id){return id==="auth"?$("auth-yes"):id==="verify"?$("ver-email"):$(id)}
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const errs=validate(), sum=$("errsum"), list=$("errsum-list");
+  list.innerHTML="";
+  if(errs.length){
+    errs.forEach(([id,msg,name])=>{setErr(id,msg);const li=document.createElement("li");const a=document.createElement("a");a.href="#"+id;a.textContent=`${name}: ${msg}`;a.addEventListener("click",ev=>{ev.preventDefault();focusTarget(id).focus()});li.appendChild(a);list.appendChild(li)});
+    $("errsum-title").textContent=`There ${errs.length===1?"is 1 problem":"are "+errs.length+" problems"} with this form`;
+    sum.hidden=false;sum.focus();
+  } else {
+    sum.hidden=true;try{localStorage.removeItem(KEY)}catch(e){}
+    stopTimer();
+    const app=$("app");
+    app.innerHTML=`<div class="done"><h1 id="done-title" tabindex="-1">Application submitted</h1><p>Thank you, ${$("first").value.trim()}. We received your application for Technical Writer, Help Content. A confirmation was sent to ${em()}.</p><p>Next, a recruiter will review your application. You can check your status any time under Sign In.</p></div>`;
+    $("done-title").focus();
+  }
+});
+function em(){return $("email")?$("email").value.trim():"your email"}
+form.querySelectorAll("input,select").forEach(el=>el.addEventListener("change",()=>{const id=el.name==="auth"?"auth":el.name==="verify"?"verify":el.id;if($(id+"-err")&&!$(id+"-err").hidden){const still=validate().some(x=>x[0]===id);if(!still)clearErr(id)}}));
+
+$("save").addEventListener("click",()=>{save();say("Your progress is saved. You can sign in and finish your application later.")});
+
+// Session timeout
+let remaining=20*60, timer=null, warned=false;
+function tick(){remaining--;if(remaining<=120&&!warned)showWarn();if(warned){const m=Math.floor(Math.max(remaining,0)/60),s=Math.max(remaining,0)%60;$("countdown").textContent=`(Time left: ${m}:${String(s).padStart(2,"0")})`;}
+  if(remaining<=0){stopTimer();$("timeout-text").textContent="Your session timed out, but your answers were saved. Select Extend session to keep working.";$("countdown").textContent="";}}
+function startTimer(){stopTimer();timer=setInterval(tick,1000)}
+function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function showWarn(){warned=true;const w=$("timeout");$("timeout-text").textContent="Your session will time out in less than 2 minutes. Your answers are saved automatically.";w.hidden=false}
+$("extend").addEventListener("click",()=>{remaining=20*60;warned=false;$("timeout").hidden=true;startTimer();say("Session extended. You have 20 more minutes.");$("first").focus()});
+startTimer();
+
+// Demo controls
+$("demo-timeout").addEventListener("click",()=>{remaining=120;showWarn();startTimer()});
+$("demo-resume").addEventListener("click",()=>{sampleResume=true;$("resume-status").textContent="[✓] Kyle_Petrovski_Resume.pdf uploaded.";clearErr("resume")});
+$("demo-reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+})();
+</script>
+
+</body>
+</html>
