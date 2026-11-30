@@ -66,7 +66,7 @@ fieldset[aria-invalid=true]{border-width:3px;border-color:var(--error)}
 legend{padding:0 6px}
 .opt{display:flex;gap:10px;align-items:center}
 .opt input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-input[type=file]{font:inherit;max-width:100%}
+.lbl{font-weight:600}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:8px 14px;margin-right:12px;cursor:pointer}
 .status{font-weight:600;min-height:1.5em;margin:0}
 .btn{font:inherit;font-weight:600;border-radius:4px;padding:11px 20px;cursor:pointer;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
@@ -132,8 +132,8 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
 
       <section class="form-sec" aria-labelledby="h-docs">
         <h2 id="h-docs">Resume and Cover Letter</h2>
-        <div class="field"><label for="resume">Resume (required)</label><p class="hint" id="resume-hint">PDF or Word, up to 5 MB</p><p class="err" id="resume-err" hidden></p><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" aria-describedby="resume-hint resume-err"><p class="status" id="resume-status" role="status"></p></div>
-        <div class="field"><label for="cover">Cover letter (optional)</label><input type="file" id="cover" name="cover" accept=".pdf,.doc,.docx"><p class="status" id="cover-status" role="status"></p></div>
+        <div class="field"><span class="lbl" id="resume-label">Resume (required)</span><p class="hint" id="resume-hint">PDF or Word, up to 5 MB</p><p class="err" id="resume-err" hidden></p><div><button type="button" class="btn" id="resume-btn" aria-describedby="resume-label resume-hint resume-err">Upload resume</button></div><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" hidden><p class="status" id="resume-status" role="status"></p></div>
+        <div class="field"><span class="lbl" id="cover-label">Cover letter (optional)</span><div><button type="button" class="btn" id="cover-btn" aria-describedby="cover-label">Upload cover letter</button></div><input type="file" id="cover" name="cover" accept=".pdf,.doc,.docx" hidden><p class="status" id="cover-status" role="status"></p></div>
       </section>
 
       <section class="form-sec" aria-labelledby="h-more">
@@ -213,12 +213,13 @@ form.addEventListener("input",save);form.addEventListener("change",save);
 // Upload status messages
 function fileStatus(input,statusEl,label){input.addEventListener("change",()=>{const f=input.files&&input.files[0];if(input.id==="resume")sampleResume=false;statusEl.textContent=f?`[✓] ${f.name} uploaded.`:"";if(f)clearErr(input.id)})}
 fileStatus($("resume"),$("resume-status"));fileStatus($("cover"),$("cover-status"));
+$("resume-btn").addEventListener("click",()=>$("resume").click());$("cover-btn").addEventListener("click",()=>$("cover").click());
 
 // Validation
 const BASE_TITLE=document.title;
 function syncSummary(){const sum=$("errsum"),list=$("errsum-list");if(sum.hidden)return;list.querySelectorAll("li").forEach(li=>{const e=$(li.dataset.id+"-err");if(!e||e.hidden)li.remove()});const n=list.children.length;if(!n){sum.hidden=true;document.title=BASE_TITLE;say("All problems are fixed. You can submit your application.");return}$("errsum-title").textContent=`There ${n===1?"is 1 problem":"are "+n+" problems"} with this form`}
-function setErr(id,msg){const el=$(id+"-err");el.textContent=msg;el.hidden=false;const target=id==="auth"?$("auth-set"):id==="verify"?$("verify-set"):$(id);target.setAttribute("aria-invalid","true")}
-function clearErr(id){const el=$(id+"-err");if(!el)return;el.hidden=true;el.textContent="";const target=id==="auth"?$("auth-set"):id==="verify"?$("verify-set"):$(id);target.removeAttribute("aria-invalid");syncSummary()}
+function setErr(id,msg){const el=$(id+"-err");el.textContent=msg;el.hidden=false;const target=id==="auth"?$("auth-set"):id==="verify"?$("verify-set"):id==="resume"?$("resume-btn"):$(id);target.setAttribute("aria-invalid","true")}
+function clearErr(id){const el=$(id+"-err");if(!el)return;el.hidden=true;el.textContent="";const target=id==="auth"?$("auth-set"):id==="verify"?$("verify-set"):id==="resume"?$("resume-btn"):$(id);target.removeAttribute("aria-invalid");syncSummary()}
 const FIELDS=["first","last","email","phone","resume","auth","verify"];
 function validate(){
   const errs=[];
@@ -234,7 +235,7 @@ function validate(){
   if(!form.querySelector("input[name=verify]:checked"))errs.push(["verify","Choose how you want to verify","Verification"]);
   return errs;
 }
-function focusTarget(id){return id==="auth"?$("auth-yes"):id==="verify"?$("ver-email"):$(id)}
+function focusTarget(id){return id==="auth"?$("auth-yes"):id==="verify"?$("ver-email"):id==="resume"?$("resume-btn"):$(id)}
 form.addEventListener("submit",e=>{
   e.preventDefault();
   const sum=$("errsum"), list=$("errsum-list");
