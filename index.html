@@ -121,7 +121,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
     <form id="form" novalidate>
       <div style="display:flex;flex-direction:column;gap:36px">
       <section class="form-sec" aria-labelledby="h-contact">
-        <h2 id="h-contact">Contact information</h2>
+        <h2 id="h-contact">Contact Information</h2>
         <div class="row">
           <div class="field"><label for="first">First name (required)</label><p class="err" id="first-err" hidden></p><input type="text" id="first" name="first" autocomplete="given-name" aria-describedby="first-err" value="Kyle"></div>
           <div class="field"><label for="last">Last name (required)</label><p class="err" id="last-err" hidden></p><input type="text" id="last" name="last" autocomplete="family-name" aria-describedby="last-err" value="Petrovski"></div>
@@ -131,19 +131,19 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
       </section>
 
       <section class="form-sec" aria-labelledby="h-docs">
-        <h2 id="h-docs">Resume and cover letter</h2>
+        <h2 id="h-docs">Resume and Cover Letter</h2>
         <div class="field"><label for="resume">Resume (required)</label><p class="hint" id="resume-hint">PDF or Word, up to 5 MB</p><p class="err" id="resume-err" hidden></p><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" aria-describedby="resume-hint resume-err"><p class="status" id="resume-status" role="status"></p></div>
         <div class="field"><label for="cover">Cover letter (optional)</label><input type="file" id="cover" name="cover" accept=".pdf,.doc,.docx"><p class="status" id="cover-status" role="status"></p></div>
       </section>
 
       <section class="form-sec" aria-labelledby="h-more">
-        <h2 id="h-more">Additional questions</h2>
+        <h2 id="h-more">Additional Questions</h2>
         <div class="field"><label for="source">How did you hear about this job? (optional)</label>
           <select id="source" name="source"><option value="">Select an option</option><option>LinkedIn</option><option>Company website</option><option>Referral</option><option>ASU career services</option><option>Other</option></select></div>
       </section>
 
       <section class="form-sec" aria-labelledby="h-self">
-        <h2 id="h-self">Voluntary self-identification</h2>
+        <h2 id="h-self">Voluntary Self-Identification</h2>
         <p class="hint">These questions are optional and do not affect your application.</p>
         <fieldset><legend>Disability status</legend>
           <label class="opt"><input type="radio" name="disability" id="dis-yes" value="yes">Yes, I have a disability</label>
@@ -158,7 +158,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
       </section>
 
       <section class="form-sec" aria-labelledby="h-verify">
-        <h2 id="h-verify">Verify you are human</h2>
+        <h2 id="h-verify">Verify You Are Human</h2>
         <fieldset id="verify-set" aria-describedby="verify-hint verify-err"><legend>Choose how to verify (required)</legend>
           <p class="hint" id="verify-hint">There is no image puzzle. We will send you a code or play an audio challenge.</p>
           <p class="err" id="verify-err" hidden></p>
@@ -248,7 +248,7 @@ form.addEventListener("submit",e=>{
     document.title="Application submitted: "+BASE_TITLE;try{localStorage.removeItem(KEY)}catch(e){}
     stopTimer();
     const app=$("app");
-    app.innerHTML=`<div class="done"><h1 id="done-title" tabindex="-1">Application submitted</h1><p>Thank you, ${$("first").value.trim()}. We received your application for Technical Writer, Help Content. A confirmation was sent to ${em()}.</p><p>Next, a recruiter will review your application. You can check your status any time under Sign In.</p></div>`;
+    app.innerHTML=`<div class="done"><h1 id="done-title" tabindex="-1">Application Submitted</h1><p>Thank you, ${$("first").value.trim()}. We received your application for Technical Writer, Help Content. A confirmation was sent to ${em()}.</p><p>Next, a recruiter will review your application. You can check your status any time under Sign In.</p></div>`;
     $("done-title").focus();
   }
 });
