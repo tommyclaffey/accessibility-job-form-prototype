@@ -8,12 +8,12 @@
 <style>
 /* Layout: single readable form column, grayscale lo-fi look carried over from the Figma wireframe */
 :root{
-  --bg:#ffffff; --surface:#f2f3f5; --ink:#1c1e22; --muted:#5a5f68; --line:#9aa0a8; --focus:#1c1e22; --inverse:#ffffff;
+  --bg:#ffffff; --surface:#f2f3f5; --ink:#1c1e22; --muted:#5a5f68; --line:#9aa0a8; --focus:#1c1e22; --inverse:#ffffff; --error:#b3261e;
   --font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#16181b; --surface:#23262b; --ink:#eef0f3; --muted:#aab0b8; --line:#6b717a; --focus:#ffffff; --inverse:#16181b; color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16181b; --surface:#23262b; --ink:#eef0f3; --muted:#aab0b8; --line:#6b717a; --focus:#ffffff; --inverse:#16181b; color-scheme:dark}
+  --bg:#16181b; --surface:#23262b; --ink:#eef0f3; --muted:#aab0b8; --line:#6b717a; --focus:#ffffff; --inverse:#16181b; --error:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b; --surface:#23262b; --ink:#eef0f3; --muted:#aab0b8; --line:#6b717a; --focus:#ffffff; --inverse:#16181b; --error:#ff8a80; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
 .wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -44,7 +44,8 @@ h2{font-size:22px;margin:0 0 4px}
 .box{border:1px solid var(--line);border-radius:6px;padding:16px 18px}
 .warn{border:2px solid var(--ink);background:var(--surface);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
 .warn p{margin:0;flex:1 1 320px;min-width:0}
-.errsum{border:3px solid var(--ink)}
+.errsum{border:3px solid var(--error)}
+.errsum h2{color:var(--error)}
 .errsum h2{font-size:19px}
 .errsum ul{margin:8px 0 0;padding-left:20px}
 section.form-sec{display:flex;flex-direction:column;gap:18px}
@@ -52,12 +53,12 @@ section.form-sec{display:flex;flex-direction:column;gap:18px}
 .row{display:flex;flex-wrap:wrap;gap:18px}.row .field{flex:1 1 220px}
 label,legend{font-weight:600}
 .hint{font-size:14px;color:var(--muted);margin:0}
-.err{font-weight:600;margin:0}
+.err{font-weight:600;margin:0;color:var(--error)}
 .err::before{content:"[!] "}
 input[type=text],input[type=email],input[type=tel],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%}
-[aria-invalid=true]{border:3px solid var(--ink)!important}
+[aria-invalid=true]{border:3px solid var(--error)!important}
 fieldset{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0;max-width:560px;display:flex;flex-direction:column;gap:8px}
-fieldset[aria-invalid=true]{border-width:3px;border-color:var(--ink)}
+fieldset[aria-invalid=true]{border-width:3px;border-color:var(--error)}
 legend{padding:0 6px}
 .opt{display:flex;gap:10px;align-items:center}
 .opt input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
