@@ -22,9 +22,9 @@ a{color:var(--ink)}
 .skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--ink);border:3px solid var(--focus);padding:8px 14px;border-radius:4px;font-weight:600;z-index:20;text-decoration:none}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
 .demo{background:var(--surface);border-bottom:1px dashed var(--line)}
-.demo .wrap{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px}
+.demo .wrap{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;text-align:center;font-size:14px}
 .demo strong{letter-spacing:.04em;text-transform:uppercase;font-size:12px}
-.demo p{margin:0;color:var(--muted);flex-basis:100%}
+.demo p{margin:0 auto;color:var(--muted);flex-basis:100%;max-width:70ch}
 header.site{border-bottom:1px solid var(--line)}
 header.site .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .logo{font-weight:700;border:1px solid var(--line);padding:8px 12px;border-radius:4px}
