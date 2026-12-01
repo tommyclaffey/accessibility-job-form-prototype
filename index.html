@@ -21,7 +21,7 @@ a{color:var(--ink)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--ink);border:3px solid var(--focus);padding:8px 14px;border-radius:4px;font-weight:600;z-index:20;text-decoration:none}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
-.demo{background:var(--surface);border-top:1px dashed var(--line)}
+.demo{background:var(--surface);border-bottom:1px dashed var(--line)}
 .demo .wrap{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px}
 .demo strong{letter-spacing:.04em;text-transform:uppercase;font-size:12px}
 .demo p{margin:0;color:var(--muted);flex-basis:100%}
@@ -82,6 +82,15 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<aside class="demo" aria-label="Demo controls">
+  <div class="wrap">
+    <strong>Demo controls</strong>
+    <button class="btn small" type="button" id="demo-timeout">Show timeout warning now</button>
+    <button class="btn small" type="button" id="demo-resume">Attach sample resume</button>
+    <button class="btn small" type="button" id="demo-reset">Reset form</button>
+    <p>Built for Kyle Petrovski (UXP 260 final project). To hear it as Kyle would, turn on VoiceOver with Command + F5, press Tab to move through the page, and press Control + Option + U to open the rotor for headings and landmarks.</p>
+  </div>
+</aside>
 
 
 <header class="site">
@@ -184,16 +193,6 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
     <a href="#main">Contact us</a>
   </div>
 </footer>
-
-<aside class="demo" aria-label="Demo controls">
-  <div class="wrap">
-    <strong>Demo controls</strong>
-    <button class="btn small" type="button" id="demo-timeout">Show timeout warning now</button>
-    <button class="btn small" type="button" id="demo-resume">Attach sample resume</button>
-    <button class="btn small" type="button" id="demo-reset">Reset form</button>
-    <p>Built for Kyle Petrovski (UXP 260 final project). To hear it as Kyle would, turn on VoiceOver with Command + F5, press Tab to move through the page, and press Control + Option + U to open the rotor for headings and landmarks.</p>
-  </div>
-</aside>
 
 <script>
 (function(){
