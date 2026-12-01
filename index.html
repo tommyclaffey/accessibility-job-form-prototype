@@ -25,8 +25,11 @@ a{color:var(--ink)}
 .demo .wrap{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;text-align:center;font-size:14px}
 .demo strong{letter-spacing:.04em;text-transform:uppercase;font-size:12px}
 .demo p{margin:0 auto;color:var(--muted);flex-basis:100%;max-width:70ch}
-.demo .keys{list-style:none;margin:0;padding:0;flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;color:var(--muted)}
-.demo kbd{font:inherit;font-weight:600;color:var(--ink)}
+.demo .keys{flex-basis:100%;display:grid;grid-template-columns:max-content minmax(0,400px);justify-content:center;gap:8px 16px;margin:4px 0 0;text-align:left;align-items:center}
+.demo .keys dt{margin:0;text-align:right}
+.demo .keys dd{margin:0;color:var(--ink)}
+.demo kbd{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 7px;white-space:nowrap}
+@media (max-width:560px){.demo .keys{grid-template-columns:1fr;gap:2px;text-align:center}.demo .keys dt{text-align:center;margin-top:8px}}
 header.site{border-bottom:1px solid var(--line)}
 header.site .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .logo{font-weight:700;border:1px solid var(--line);padding:8px 12px;border-radius:4px}
@@ -90,14 +93,14 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-s
     <button class="btn small" type="button" id="demo-timeout">Show timeout warning now</button>
     <button class="btn small" type="button" id="demo-resume">Attach sample resume</button>
     <button class="btn small" type="button" id="demo-reset">Reset form</button>
-    <p>Built for Kyle Petrovski (UXP 260 final project). To hear it as Kyle would, turn on VoiceOver with Command + F5, then:</p>
-    <ul class="keys">
-      <li><kbd>Control + Option + Right Arrow</kbd> reads everything in order</li>
-      <li><kbd>Tab</kbd> moves between links, buttons and fields</li>
-      <li><kbd>Control + Option + Command + H</kbd> jumps between headings</li>
-      <li><kbd>Control + Option + U</kbd> opens the rotor</li>
-    </ul>
-    <p>Not using VoiceOver in Safari? Press <kbd>Option + Tab</kbd> to reach links and buttons.</p>
+    <p>Built for Kyle Petrovski (UXP 260 final project). To test it the way Kyle would, turn on VoiceOver with <kbd>Command + F5</kbd>.</p>
+    <dl class="keys">
+      <dt><kbd>Control + Option + Right Arrow</kbd></dt><dd>Read everything in order</dd>
+      <dt><kbd>Tab</kbd></dt><dd>Move between links, buttons and fields</dd>
+      <dt><kbd>Control + Option + Command + H</kbd></dt><dd>Jump between headings</dd>
+      <dt><kbd>Control + Option + U</kbd></dt><dd>Open the rotor</dd>
+      <dt><kbd>Option + Tab</kbd></dt><dd>Reach links and buttons in Safari without VoiceOver</dd>
+    </dl>
   </div>
 </aside>
 
